@@ -114,9 +114,7 @@ class ParserModel(nn.Module):
         ###     Gather: https://pytorch.org/docs/stable/torch.html#torch.gather
         ###     View: https://pytorch.org/docs/stable/tensors.html#torch.Tensor.view
         ###     Flatten: https://pytorch.org/docs/stable/generated/torch.flatten.html
-        x = torch.zeros((w.shape[0], self.n_features * self.embed_size))
-        for i in range(w.shape[0]):
-            x[i] = self.embeddings.index_select(dim=0, index=w[i]).flatten()
+        x = self.embeddings[w].view((w.shape[0], self.n_features * self.embed_size))
         ### END YOUR CODE
         return x
 
