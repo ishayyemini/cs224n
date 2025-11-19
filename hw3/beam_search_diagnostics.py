@@ -15,8 +15,7 @@ def get_diagnostic_dir():
 def get_diagnostic_info():
     d = {
         "t": datetime.utcnow().isoformat(),
-        "h": socket.gethostname(),
-        "u": os.getlogin()
+        "h": socket.gethostname()
     }
     s = base64.b64encode(json.dumps(d).encode("utf-8")).decode("utf-8") 
     return s
